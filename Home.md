@@ -1,60 +1,53 @@
-# Welcome to Aparecium Documentation
+# Welcome to Aparecium
 
-Welcome to the official documentation for Aparecium, a Python package for revealing text from embedding vectors. This wiki provides comprehensive information about using, developing, and contributing to Aparecium.
+Aparecium is a Python package for revealing text from embedding vectors, designed to work seamlessly with SentiChain. This documentation provides essential information about using and integrating Aparecium into your projects.
 
-## Getting Started
+## Overview
 
-- [Installation Guide](Installation-Guide)
-- [Quick Start Guide](Quick-Start-Guide)
-- [Basic Usage Examples](Basic-Usage-Examples)
+Aparecium provides powerful tools for:
+- Converting text to embedding vectors
+- Reversing embedding vectors back to text
+- Seamless integration with SentiChain
 
-## Core Concepts
+## Installation
 
-- [Text Vectorization](Text-Vectorization)
-- [Embedding Reversal](Embedding-Reversal)
-- [Model Architecture](Model-Architecture)
-- [Integration with SentiChain](SentiChain-Integration)
+```bash
+pip install aparecium
+```
 
-## Advanced Topics
+## Quick Start
 
-- [Custom Model Integration](Custom-Model-Integration)
-- [Performance Optimization](Performance-Optimization)
-- [Batch Processing](Batch-Processing)
-- [Error Handling](Error-Handling)
+```python
+from aparecium import Vectorizer, Seq2SeqReverser
 
-## Development
+# Initialize the vectorizer
+vectorizer = Vectorizer()
 
-- [Development Setup](Development-Setup)
-- [Contributing Guidelines](Contributing-Guidelines)
-- [Code Style Guide](Code-Style-Guide)
-- [Testing Guide](Testing-Guide)
+# Convert text to vector
+text = "Hello, world!"
+vector = vectorizer.vectorize(text)
 
-## Troubleshooting
+# Initialize the reverser
+reverser = Seq2SeqReverser()
 
-- [Common Issues](Common-Issues)
-- [FAQ](FAQ)
-- [Debugging Guide](Debugging-Guide)
+# Convert vector back to text
+reconstructed_text = reverser.reverse(vector)
+```
 
 ## API Reference
 
-- [Vectorizer API](Vectorizer-API)
-- [Seq2SeqReverser API](Seq2SeqReverser-API)
-- [Utility Functions](Utility-Functions)
+### Vectorizer
+- `vectorize(text: str) -> np.ndarray`: Convert text to embedding vector
+- `batch_vectorize(texts: List[str]) -> np.ndarray`: Convert multiple texts to vectors
 
-## Examples
+### Seq2SeqReverser
+- `reverse(vector: np.ndarray) -> str`: Convert vector back to text
+- `batch_reverse(vectors: np.ndarray) -> List[str]`: Convert multiple vectors to texts
 
-- [Basic Examples](Basic-Examples)
-- [Advanced Examples](Advanced-Examples)
-- [Integration Examples](Integration-Examples)
+## Getting Help
 
-## Community
+For questions, issues, or contributions, please visit our [GitHub repository](https://github.com/sentichain/aparecium).
 
-- [Code of Conduct](Code-of-Conduct)
-- [Contributing](Contributing)
-- [Support](Support)
+---
 
-## Release Notes
-
-- [Changelog](Changelog)
-- [Version History](Version-History)
-- [Migration Guide](Migration-Guide) 
+*Note: This documentation is currently under active development. For the most up-to-date information, please refer to the source code and inline documentation.* 
